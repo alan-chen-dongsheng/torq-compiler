@@ -1,0 +1,19 @@
+{
+    "cmake.useCMakePresets": "always",
+    "cmake.configureOnOpen": false,
+    "cmake.automaticReconfigure": false,
+    "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+    "mlir.enable": true,
+    "mlir.server_path": "build/third_party/iree/tools/torq-mlir-lsp-server",
+    "mlir.pdll_enable": true,
+    "mlir.pdll_server_path": "build/third_party/iree/llvm-project/bin/mlir-pdll-lsp-server",
+    "mlir.tablegen_enable": true,
+    "mlir.tablegen_server_path": "build/third_party/iree/llvm-project/bin/tblgen-lsp-server",
+    "mlir.tablegen_compilation_databases": [
+        "build/tablegen_compile_commands.yml"
+    ],
+    "files.watcherExclude": {
+        "**/.venv/**": true,
+        "**/build/**": true
+    }
+}

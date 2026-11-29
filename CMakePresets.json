@@ -1,0 +1,52 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "torq-compiler",
+      "displayName": "Torq Compiler and MLIR",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "CMAKE_C_COMPILER": "/usr/bin/clang",
+        "CMAKE_CXX_COMPILER": "/usr/bin/clang++",
+        "CMAKE_C_COMPILER_LAUNCHER": "ccache",
+        "CMAKE_CXX_COMPILER_LAUNCHER": "ccache",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": true,
+        "IREE_BUILD_COMPILER": true,
+        "IREE_BUILD_PYTHON_BINDINGS": true,
+        "IREE_BUILD_SAMPLES": false,
+        "IREE_BUILD_TESTS": false,
+        "IREE_BUILD_BINDINGS_TFLITE": false,
+        "IREE_ENABLE_SPLIT_DWARF": true,
+        "IREE_ENABLE_THIN_ARCHIVES": true,
+        "IREE_ENABLE_LLD": true,
+        "IREE_HAL_DRIVER_LOCAL_SYNC": false,
+        "IREE_HAL_DRIVER_LOCAL_TASK": true,
+        "TORQ_ENABLE_SIMULATOR": false,
+        "TORQ_ENABLE_AWS_FPGA": false,
+        "Python3_EXECUTABLE": "${sourceDir}/.venv/bin/python",
+        "LLVM_PARALLEL_LINK_JOBS": "1"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "torq-compiler",
+      "displayName": "Torq Compiler and MLIR",
+      "configurePreset": "torq-compiler",
+      "jobs": 10,
+      "targets": [
+        "torq-compile",
+        "torq-mlir-lsp-server",
+        "torq_compiler_python_bindings",
+        "third_party/iree/compiler/bindings/python/all",
+        "mlir-pdll-lsp-server",
+        "tblgen-lsp-server"
+      ],
+      "environment": {
+        "CCACHE_SLOPPINESS": "pch_defines,time_macros"
+      }
+    }
+  ]
+}

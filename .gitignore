@@ -23,3 +23,8 @@ MANIFEST
 __pypackages__/
 runtime/build
 compiler/build
+
+# Local CMake build and uv environment
+/build/
+/.venv/
+/CMakeUserPresets.json
